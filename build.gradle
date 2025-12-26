@@ -1,0 +1,134 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+
+repositories {
+	maven {
+		url = "https://maven.enginehub.org/repo/"
+		content {
+			includeGroup("com.sk89q.worldedit")
+			includeGroup("com.sk89q.worldedit.worldedit-libs")
+		}
+	}
+	maven { url "https://maven.fabricmc.net/" }
+	maven { url "https://repo.panda-lang.org/releases" }
+	maven { url "https://maven.nucleoid.xyz/" }
+	maven { url 'https://repo.llbit.se/' }
+	maven { url = uri("https://repo.codemc.io/repository/maven-releases/") }
+	maven { url = uri("https://repo.codemc.io/repository/maven-snapshots/") }
+	maven { url "https://maven.shedaniel.me/" }
+	maven { url "https://api.modrinth.com/maven" }
+	maven { url "https://maven.terraformersmc.com/releases/" }
+	mavenCentral()
+	maven { name = "sonatype"; url = "https://oss.sonatype.org/content/groups/public/" }
+	maven { url = 'https://jitpack.io' }
+	maven {
+		name = "Flemmli97"
+		url "https://maven.blazing-coop.net/releases"
+	}
+
+	maven {
+		url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+		content { includeGroup("software.bernie.geckolib") }
+	}
+
+
+	// 👉 Aquí Gradle buscará jars locales
+	flatDir {
+		dirs 'libs'
+	}
+}
+
+dependencies {
+	// --- Core Minecraft / Loom ---
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// --- Librerías/mods existentes ---
+	implementation("io.github.flemmli97:flan:1.21.1-1.10.8-fabric")
+	compileOnly 'net.luckperms:api:5.4'
+	modImplementation(include("eu.pb4:placeholder-api:2.7.0+1.21.6"))
+	implementation 'org.yaml:snakeyaml:2.2'
+	modImplementation("net.kyori:adventure-platform-fabric:5.14.2")
+	include("net.kyori:adventure-platform-fabric:5.14.2")
+	implementation(platform("org.mongodb:mongodb-driver-bom:5.5.1"))
+	implementation 'org.mongodb:mongodb-driver-sync'
+
+
+	modImplementation("software.bernie.geckolib:geckolib-fabric-${minecraft_version}:4.7.2")
+
+	modCompileOnly files('libs/gravity-changer-1.3.3-dev.jar')
+
+	modImplementation files('libs/HoloDisplays.jar')
+
+	modRuntimeOnly  files('libs/gravity-changer-1.3.3.jar')
+
+
+	modImplementation "maven.modrinth:aaa-particles:fabric-1.21-1.4.12"
+	modImplementation "maven.modrinth:architectury-api:13.0.8+fabric"
+
+	// --- Jars locales en /libs ---
+	include(implementation('org.apache.commons:commons-pool2:2.12.0'))
+	implementation 'com.google.code.gson:gson:2.11.0'
+
+	modCompileOnly "maven.modrinth:vanish:1.6.0+1.21.1"
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	inputs.property "archivesName", project.base.archivesName
+
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

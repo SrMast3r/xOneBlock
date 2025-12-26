@@ -1,0 +1,34 @@
+{
+	"required": true,
+	"package": "event.core.srmast3r.mixin",
+	"compatibilityLevel": "JAVA_21",
+
+	"mixins": [
+		"ExampleMixin",
+		"ItemEntityAnchorMixin",
+		"ItemEntityInitMixin",
+		"ItemScattererNoScatterMixin",
+		"ItemEntityMixin"
+	],
+
+	"client": [
+		"client.AddServerScreenMixin",
+		"client.GameMenuButtonsMixin",
+		"client.ItemHotBarMixin",
+		"client.LanguageMixin",
+		"client.PlayerListModernMixin",
+		"client.PlayerListMoreColumnsMixin",
+		"client.PointblankAimHeadMixin",
+		"client.ScreenAccessor",
+		"client.ClientPlayNetworkHandlerMixin",
+		"client.ClientPlayerEntityMixin",
+		"client.KeyboardInputMixin"
+	],
+
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

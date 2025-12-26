@@ -1,0 +1,17 @@
+{
+  "category.xoneblock": "OneBlock Controls",
+  "key.xoneblock.toggle_hud": "Toggle HUDs",
+
+  "entity.xoneblock.portal": "Portal Arcano",
+  "entity.xoneblock.end": "Portal del End",
+  "entity.xoneblock.nether": "Portal del Nether",
+  "entity.xoneblock.end_thrown": "Orbe del End",
+  "entity.xoneblock.nether_thrown": "Orbe del Nether",
+
+  "item.xoneblock.portal_spawn_egg": "Generar Portal Arcano",
+  "item.xoneblock.end_spawn_egg": "Generar Portal del End",
+  "item.xoneblock.nether_spawn_egg": "Generar Portal del Nether",
+
+  "item.xoneblock.end_item": "Orbe del End",
+  "item.xoneblock.nether_item": "Orbe del Nether"
+}
